@@ -2,7 +2,9 @@
 
 import { motion } from "framer-motion";
 import { ArrowUpRight, Bot, Code2, Database, Smartphone, Server } from "lucide-react";
+import Chat from "@/components/chat";
 
+const chatEnabled = process.env.NEXT_PUBLIC_CHAT_ENABLED !== "false";
 const reveal = { hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0, transition: { duration: .6 } } };
 const stagger = { show: { transition: { staggerChildren: .11 } } };
 
@@ -19,23 +21,7 @@ const projects = [
   { num: "03", label: "IOT MONITORING", org: "Sabasior International", title: "Operational visibility, in real time", copy: "Led delivery of a real-time monitoring and device-management system with RBAC and proactive alerts—improving operational efficiency by 40% and reducing response time by 30%.", tags: ["Next.js", "Node.js", "Redis", "GCP", "ESP32"] },
   { num: "04", label: "MARKET INTELLIGENCE", org: "OpenView", title: "Indonesian capital market intelligence", copy: "Full-stack market intelligence platform for Indonesian equity ownership and energy sector data. Multi-service architecture with cross-app SSO, Supabase-backed projections, and an Energy Intelligence console spanning Migas, Minerba and Renewables.", tags: ["Next.js", "NestJS", "Supabase", "Redis", "GCP"], url: "https://openview.id" },
   { num: "05", label: "JOB PLATFORM", org: "FresherLab", title: "Career platform for fresh graduates", copy: "End-to-end job application platform with Stripe subscription billing, plan tiers, referral boosts, and webhook-verified fulfillment—built across NestJS microservices with Firebase Auth and Kubernetes-ready CI/CD.", tags: ["NestJS", "Stripe", "Firebase Auth", "PostgreSQL", "Docker"], url: "https://fresherlab.id" },
-];
-
-const sideProjects = [
-  {
-    label: "MARKET INTELLIGENCE · OPENVIEW",
-    title: "Indonesian capital market intelligence",
-    copy: "Full-stack platform for exploring Indonesian equity ownership, market data, and energy sector intelligence. Multi-service architecture: Next.js frontend, NestJS APIs, Supabase, Redis, cross-app SSO. Modules include Market Intel (equity/ownership graphs), Energy Intelligence console (Migas, Minerba, Renewables), and a shared design system.",
-    tags: ["Next.js", "NestJS", "Supabase", "PostgreSQL", "Redis", "GCP"],
-    url: "https://openview.id",
-  },
-  {
-    label: "JOB PLATFORM · FRESHERLAB",
-    title: "Career platform for fresh graduates",
-    copy: "End-to-end job application platform targeting fresh graduates. Subscription billing via Stripe with plan tiers, referral boosts, and webhook-verified fulfillment. NestJS microservices, Firebase Auth, TypeORM/PostgreSQL, Kubernetes-ready CI/CD via GitHub Actions.",
-    tags: ["NestJS", "Firebase Auth", "Stripe", "PostgreSQL", "Redis", "Docker", "Kubernetes"],
-    url: "https://fresherlab.id",
-  },
+  { num: "06", label: "AI OCR · SME TOOLS", org: "Personal project", title: "Receipt capture for small businesses", copy: "An AI-powered receipt workflow for SMEs: upload or send receipt photos through Telegram, extract and classify transaction details asynchronously, catch duplicates, and review results in a dashboard.", tags: ["Python", "FastAPI", "PostgreSQL", "LLM OCR", "Telegram Bot"], linkLabel: "Personal project" },
 ];
 
 export default function Portfolio() {
@@ -50,7 +36,6 @@ export default function Portfolio() {
             <a href="#experience">Experience</a>
             <a href="#capabilities">Capabilities</a>
             <a href="#work">Work</a>
-            <a href="#side-projects">Projects</a>
           </nav>
           <a className="nav-cta" href="#contact">Let's talk</a>
         </div>
@@ -187,7 +172,7 @@ export default function Portfolio() {
               <div className="mono">Selected work</div>
               <h2>Systems with<br />real stakes.</h2>
             </div>
-            <p>Five products shipped across banking, enterprise HR, IoT, market intelligence and career tech. Details are intentionally high-level to respect proprietary systems.</p>
+            <p>Selected work across banking, enterprise HR, IoT, market intelligence, career tech, and AI-powered receipt management. Client work is kept high-level to respect proprietary systems.</p>
           </div>
           <div className="work-list">
             {projects.map((p, i) => (
@@ -210,44 +195,8 @@ export default function Portfolio() {
                       Visit site <ArrowUpRight size={14} />
                     </a>
                   ) : (
-                    <span className="work-link work-link-muted">Proprietary</span>
+                    <span className="work-link work-link-muted">{"linkLabel" in p ? p.linkLabel : "Proprietary"}</span>
                   )}
-                </div>
-              </motion.article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Side projects (light) ────────────────────── */}
-      <section className="section section-light" id="side-projects">
-        <div className="wrap">
-          <div className="section-head">
-            <div>
-              <div className="mono">Side projects</div>
-              <h2>Built outside<br />the day job.</h2>
-            </div>
-            <p>Personal products built end-to-end—architecture, backend, frontend and infrastructure—from scratch.</p>
-          </div>
-          <div className="project-grid project-grid-2">
-            {sideProjects.map((p, i) => (
-              <motion.article className="project" key={p.title}
-                initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }} transition={{ delay: i * .1, duration: .55 }} style={{ minHeight: 340 }}>
-                <div>
-                  <div className="mono" style={{ display: "flex", justifyContent: "space-between" }}>
-                    <span>{p.label}</span>
-                    <span style={{ opacity: .35 }}>PERSONAL</span>
-                  </div>
-                  <h3>{p.title}</h3>
-                  <p>{p.copy}</p>
-                  <div className="tags" style={{ marginTop: 18 }}>{p.tags.map(t => <span className="tag" key={t}>{t}</span>)}</div>
-                </div>
-                <div className="project-footer">
-                  <div className="mono">ARCHITECTURE · FULLSTACK · PRODUCTION</div>
-                  <a href={p.url} target="_blank" rel="noreferrer" className="visit-link">
-                    Visit site <ArrowUpRight size={12} />
-                  </a>
                 </div>
               </motion.article>
             ))}
@@ -265,6 +214,18 @@ export default function Portfolio() {
               <p style={{ opacity: .55, fontSize: 13, lineHeight: 1.75, marginTop: 16, maxWidth: 460 }}>
                 Interested in senior engineering roles at the intersection of software and AI.
               </p>
+              {chatEnabled && (
+                <div className="chat-cta-card">
+                  <div>
+                    <div className="mono">AI portfolio guide</div>
+                    <strong>Have a question about my work?</strong>
+                    <span>Ask the portfolio assistant about my projects, stack, or experience.</span>
+                  </div>
+                  <button type="button" className="chat-cta-button" onClick={() => window.dispatchEvent(new CustomEvent("portfolio-chat:open"))}>
+                    Open chat <ArrowUpRight size={13} />
+                  </button>
+                </div>
+              )}
             </div>
             <div className="contact-panel">
               <div className="contact-email-label mono">Reach me directly</div>
@@ -277,6 +238,8 @@ export default function Portfolio() {
           </div>
         </div>
       </section>
+
+      {chatEnabled && <Chat />}
 
       {/* ── Footer ───────────────────────────────────── */}
       <footer className="wrap footer">
