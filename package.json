@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev --hostname 0.0.0.0",
     "build": "next build",
+    "build:pages": "BUILD_TARGET=github-pages next build",
     "start": "next start --hostname 0.0.0.0",
     "seed": "tsx --env-file=.env scripts/seed.ts"
   },
